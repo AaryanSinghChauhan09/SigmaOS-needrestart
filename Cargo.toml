@@ -1,0 +1,18 @@
+[package]
+name = "SigmaOS-needrestart"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints"
+
+[lib]
+name = "sigmaos_needrestart"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-needrestart"
+path = "src/main.rs"
+
+[dependencies]
+
+[workspace]

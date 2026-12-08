@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-needrestart"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints"
+upstream = []
+
+[contract]
+provides = ["sigmaos-needrestart", "needrestart"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "systemd service restart hints via sd-bus"
