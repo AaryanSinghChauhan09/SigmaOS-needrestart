@@ -1,1 +1,0 @@
-/home/aaryansinghchauhan/sigmaos-work/SigmaOS-needrestart/target/debug/sigmaos-needrestart: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-needrestart/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-needrestart/src/main.rs
