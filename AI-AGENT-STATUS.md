@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-needrestart
 - **Description:** needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints
-- **Implementation:** Rust crate — 2 source file(s), ~335 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~389 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: add AI-AGENT-STATUS.md (generated working/connection status + agent rules) (74 minutes ago)
+- **Last commit:** needrestart: fix deleted-lib detection (was returning nothing) (2 hours ago)
 - **Working tree:** clean
 
 ## Connection status
