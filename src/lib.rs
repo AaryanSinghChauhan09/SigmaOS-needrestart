@@ -78,13 +78,10 @@ pub fn deleted_libs() -> Result<Vec<DeletedLib>, ScanError> {
         let comm = comm_of(&entry.path());
         let mut seen = std::collections::HashSet::new();
         for line in maps.lines() {
-            // path is the last field; deleted files end with " (deleted)"
-            if !line.contains("(deleted)") {
+            let Some(path) = parse_deleted_path(line) else {
                 continue;
-            }
-            let path = line.rsplit(' ').next().unwrap_or("");
-            let path = path.strip_suffix("(deleted)").unwrap_or(path).trim();
-            if path.is_empty() || !seen.insert(path.to_string()) {
+            };
+            if !seen.insert(path.clone()) {
                 continue;
             }
             out.push(DeletedLib {
@@ -96,6 +93,27 @@ pub fn deleted_libs() -> Result<Vec<DeletedLib>, ScanError> {
     }
     out.sort_by(|a, b| a.path.cmp(&b.path).then(a.pid.cmp(&b.pid)));
     Ok(out)
+}
+
+/// Extract the pathname from a /proc/*/maps line, or None when the
+/// mapping is not a deleted file. The pathname is the 6th whitespace
+/// field onward and may itself contain spaces.
+fn parse_deleted_path(line: &str) -> Option<String> {
+    if !line.contains("(deleted)") {
+        return None;
+    }
+    let pathfield = line.splitn(6, ' ').nth(5)?;
+    let trimmed = pathfield.trim_end();
+    let path = trimmed
+        .strip_suffix("(deleted)")
+        .unwrap_or(trimmed)
+        .trim_end()
+        .to_string();
+    if path.is_empty() {
+        None
+    } else {
+        Some(path)
+    }
 }
 
 /// Group deleted libs by owning process for restart hints.
@@ -124,12 +142,21 @@ pub fn kernel_status() -> Result<KernelStatus, ScanError> {
     }
     modules.sort();
     let mut images = Vec::new();
-    for dir in ["/boot", "/lib/modules"] {
-        if let Ok(rd) = fs::read_dir(dir) {
+    // /boot plus versioned module trees (/lib/modules/<rel>/vmlinuz*)
+    let mut scan_dirs = vec![PathBuf::from("/boot")];
+    if let Ok(rd) = fs::read_dir("/lib/modules") {
+        for e in rd.flatten() {
+            if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+                scan_dirs.push(e.path());
+            }
+        }
+    }
+    for dir in scan_dirs {
+        if let Ok(rd) = fs::read_dir(&dir) {
             for e in rd.flatten() {
                 if let Some(n) = e.file_name().to_str() {
                     if n.starts_with("vmlinuz") || n.starts_with("bzImage") {
-                        images.push(format!("{dir}/{n}"));
+                        images.push(format!("{}/{}", dir.display(), n));
                     }
                 }
             }
@@ -152,10 +179,16 @@ fn uts_release() -> Result<String, ScanError> {
         .to_string())
 }
 
-/// Best-effort: processes whose executable or a mapped lib is newer than
-/// the process start time (indicates restart-worthy upgrades).
+/// Best-effort: processes whose executable is newer than the process
+/// start time, plus any process still mapping deleted libraries.
 pub fn stale_processes() -> Vec<(u32, String)> {
     let mut out = Vec::new();
+    // processes holding deleted-but-mapped libraries always need restart
+    if let Ok(libs) = deleted_libs() {
+        for l in libs {
+            out.push((l.pid, l.comm));
+        }
+    }
     let boot_time = proc_boot_time_secs();
     let ticks = proc_ticks_per_sec();
     for entry in fs::read_dir(proc_root()).into_iter().flatten().flatten() {
@@ -191,6 +224,8 @@ pub fn stale_processes() -> Vec<(u32, String)> {
             out.push((pid, comm_of(&entry.path())));
         }
     }
+    out.sort();
+    out.dedup();
     out
 }
 
@@ -236,6 +271,25 @@ mod tests {
         let m = by_process(&libs);
         assert_eq!(m.len(), 2);
         assert_eq!(m[&(1, "a".into())].len(), 2);
+    }
+
+    #[test]
+    fn deleted_maps_line_parsing_aaa() {
+        // Arrange — realistic /proc/pid/maps lines
+        let del = "7f9c0000-7f9c1000 r-xp 00000000 08:01 12345 /usr/lib/libc.so.6 (deleted)";
+        let spaced = "7f9c0000-7f9c1000 r--p 00000000 08:01 12346 /opt/my libs/libfoo.so (deleted)";
+        let live = "7f9c0000-7f9c1000 r-xp 00000000 08:01 12347 /usr/lib/libc.so.6";
+        // Act & Assert
+        assert_eq!(
+            parse_deleted_path(del).as_deref(),
+            Some("/usr/lib/libc.so.6")
+        );
+        assert_eq!(
+            parse_deleted_path(spaced).as_deref(),
+            Some("/opt/my libs/libfoo.so")
+        );
+        assert_eq!(parse_deleted_path(live), None);
+        assert_eq!(parse_deleted_path("garbage"), None);
     }
 
     #[test]
