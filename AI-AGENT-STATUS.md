@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints
 - **Implementation:** Rust crate — 2 source file(s), ~389 LOC
 - **Language:** rust · **Maturity:** Implemented
-- **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** needrestart: fix deleted-lib detection (was returning nothing) (2026-12-09)
-- **Working tree:** 1 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 2
+- **Last commit:** chore: add standard SigmaOS files to SigmaOS-needrestart (2026-12-11)
+- **Working tree:** clean
 
 ## Connection status
 
