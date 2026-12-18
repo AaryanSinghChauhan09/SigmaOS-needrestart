@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+#![deny(clippy::all)]
 //! sigmaos-needrestart — scan for restart-needed services.
 
 use sigmaos_needrestart::{by_process, deleted_libs, kernel_status, stale_processes};
