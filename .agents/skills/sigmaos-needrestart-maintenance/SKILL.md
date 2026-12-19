@@ -1,6 +1,6 @@
 ---
 name: sigmaos-needrestart-maintenance
-description: Maintain SigmaOS-needrestart (system): needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints
+description: "Maintain SigmaOS-needrestart (system): needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints"
 ---
 
 # SigmaOS-needrestart Maintenance & Parity Skill
