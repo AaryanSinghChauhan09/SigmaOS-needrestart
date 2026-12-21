@@ -6,6 +6,12 @@
 - **Tests:** `tests/` present
 - **Provides:** `sigmaos-needrestart`, `needrestart`
 
+## CLI
+
+```
+usage: sigmaos-needrestart [scan|kernel]
+```
+
 ## Next milestone
 
 systemd service restart hints via sd-bus
