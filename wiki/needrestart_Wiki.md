@@ -6,7 +6,7 @@ needrestart-style scan: deleted shared libs in use, outdated kernel/modules, ser
 
 SigmaOS-needrestart is a SigmaOS component. **Language:** rust · **Tier:** 3 · **Stability:** beta
 
-**Provides:** `sigmaos-needrestart` `needrestart`
+**Provides:** `sigmaos-needrestart`, `needrestart`
 
 **Depends on:** (none)
 
