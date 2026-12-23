@@ -4,6 +4,7 @@ tier = 3
 stability = "beta"
 language = "rust"
 description = "needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
