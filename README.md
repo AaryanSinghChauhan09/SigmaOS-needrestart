@@ -2,14 +2,14 @@
 
 - **Description:** needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints
 - **Language:** rust · **Maturity:** Implemented
-- **Implementation:** Rust crate — 2 source file(s), ~391 non-empty LOC
+- **Implementation:** Rust crate — 2 source file(s), ~453 non-empty LOC
 - **Tests:** `tests/` present
 - **Provides:** `sigmaos-needrestart`, `needrestart`
 
 ## CLI
 
 ```
-usage: sigmaos-needrestart [scan|kernel]
+usage: sigmaos-needrestart [scan|kernel] [-b|--batch] [--json] [--version]
 ```
 
 ## Next milestone
