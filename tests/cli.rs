@@ -37,3 +37,28 @@ fn cli_rejects_unknown_command() {
     // Assert
     assert_eq!(out.status.code(), Some(2));
 }
+
+#[test]
+fn cli_kernel_json_batch_and_version_aaa() {
+    // Arrange
+    let bin = env!("CARGO_BIN_EXE_sigmaos-needrestart");
+
+    // Act
+    let ver = Command::new(bin).arg("--version").output().unwrap();
+    let json = Command::new(bin)
+        .args(["kernel", "--json"])
+        .output()
+        .unwrap();
+    let batch = Command::new(bin)
+        .args(["kernel", "--batch"])
+        .output()
+        .unwrap();
+
+    // Assert
+    assert!(ver.status.success());
+    assert!(String::from_utf8_lossy(&ver.stdout).contains("sigmaos-needrestart"));
+    assert!(json.status.success());
+    assert!(String::from_utf8_lossy(&json.stdout).contains("\"running\":"));
+    assert!(batch.status.success());
+    assert!(String::from_utf8_lossy(&batch.stdout).contains("NEEDRESTART-KCUR:"));
+}
