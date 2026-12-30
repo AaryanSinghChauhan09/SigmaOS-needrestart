@@ -74,7 +74,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Depends: libc6
-Description: sigmaos-needrestart
+Description: Needrestart-style scan for outdated processes and services
  sigmaos-needrestart — restart-needed detection.
 CTL
 
