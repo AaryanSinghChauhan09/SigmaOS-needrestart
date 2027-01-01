@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-needrestart
 - **Description:** needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints
-- **Implementation:** Rust — 3 source file(s), ~430 LOC + 1 shell script(s), ~79 LOC
+- **Implementation:** Rust — 3 source file(s), ~517 LOC + 2 shell script(s), ~205 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
