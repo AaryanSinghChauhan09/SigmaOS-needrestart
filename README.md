@@ -3,7 +3,7 @@
 - **Description:** needrestart-style scan: deleted shared libs in use, outdated kernel/modules, service restart hints
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~453 non-empty LOC
-- **Tests:** `tests/` present
+- **Tests:** `tests/` present · ships a `.deb` via `scripts/build-deb.sh`
 - **Provides:** `sigmaos-needrestart`, `needrestart`
 
 ## CLI
@@ -26,6 +26,11 @@ cargo test
 cargo build --release
 cargo run --release -- --help
 # or install: cargo install --path .
+```
+
+```sh
+scripts/build-deb.sh        # emits ./<pkg>_<ver>_*.deb
+sudo apt install ./*.deb      # Debian-track install
 ```
 
 ## What's next
