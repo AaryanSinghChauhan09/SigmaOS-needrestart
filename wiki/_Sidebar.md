@@ -1,6 +1,7 @@
 ## SigmaOS-needrestart
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-needrestart — Development Plan
 - [needrestart_Wiki](needrestart_Wiki.md) — SigmaOS-needrestart Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-needrestart — Regression Matrix
 - [SIGMAOS-NEEDRESTART_Wiki](SIGMAOS-NEEDRESTART_Wiki.md) — SigmaOS-SigmaOS-needrestart Component Wiki
